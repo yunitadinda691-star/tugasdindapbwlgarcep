@@ -1,0 +1,10 @@
+.git
+.vercel
+.env
+.env.*
+vendor
+node_modules
+tests
+docs
+*.bat
+database/*.sqlite*

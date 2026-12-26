@@ -48,12 +48,12 @@
             @foreach ($layanans as $l)<label><input type="radio" name="layanan" value="{{ $l->kode }}" data-nama="{{ $l->nama }}" @checked($loop->first)><span>@include('partials.ikon', ['nama' => $l->kode]){{ $l->nama }}</span></label>@endforeach
         </fieldset>
         <div class="berdua">
-            <div class="isian"><label for="dari" data-label-dari>Jemput di mana?</label><input id="dari" name="dari" list="tempat" maxlength="80" placeholder="Contoh: Kos Melati" required></div>
-            <div class="isian" data-bukan-sewa><label for="ke">Antar ke mana?</label><input id="ke" name="ke" list="tempat" maxlength="80" placeholder="Contoh: Fakultas Saintek" required></div>
+            <div class="isian"><label for="dari" data-label-dari>Jemput di mana?</label><input id="dari" name="dari" list="tempat" maxlength="80" placeholder="Contoh: Kos Melati"></div>
+            <div class="isian" data-bukan-sewa><label for="ke">Antar ke mana?</label><input id="ke" name="ke" list="tempat" maxlength="80" placeholder="Contoh: Fakultas Saintek"></div>
         </div>
         <datalist id="tempat">@foreach ($lokasis as $l)<option value="{{ $l->nama }}">@endforeach</datalist>
         <div class="isian"><label for="pesan-catatan" data-label-catatan>Catatan (boleh kosong)</label><textarea id="pesan-catatan" name="catatan" rows="2" maxlength="300"></textarea></div>
-        <button class="tombol wa penuh">@include('partials.ikon', ['nama' => 'chat']) Kirim ke WhatsApp admin</button>
+        <button type="submit" class="tombol wa penuh">@include('partials.ikon', ['nama' => 'chat']) Kirim ke WhatsApp admin</button>
     </form>
 </div></section>
 
@@ -77,8 +77,8 @@
         <p>Kelamaan nunggu, pesanan kurang, atau dilayani setengah hati, ceritakan apa adanya. Laporanmu masuk langsung ke WhatsApp admin.</p></div>
     <form class="kartu" data-lapor="{{ $nomorAdmin }}">
         <div class="isian"><label for="soal">Soal apa, nih?</label><select id="soal" name="soal"><option>Driver kelamaan</option><option>Sikap driver</option><option>Barang atau makanan bermasalah</option><option>Hal lain</option></select></div>
-        <div class="isian"><label for="cerita">Ceritain ke Bos</label><textarea id="cerita" name="cerita" rows="3" maxlength="600" placeholder="Kapan kejadiannya, dan apa yang salah?" required></textarea></div>
-        <button class="tombol gelap penuh">Kirim laporan lewat WhatsApp</button>
+        <div class="isian"><label for="cerita">Ceritain ke Bos</label><textarea id="cerita" name="cerita" rows="3" maxlength="600" placeholder="Kapan kejadiannya, dan apa yang salah?"></textarea></div>
+        <button type="submit" class="tombol gelap penuh">Kirim laporan lewat WhatsApp</button>
     </form>
 </div></section>
 

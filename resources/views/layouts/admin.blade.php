@@ -6,8 +6,8 @@
     <meta name="robots" content="noindex">
     <title>@yield('title') - Admin GarCep</title>
     <link rel="icon" type="image/png" href="{{ asset('img/ikon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/garcep.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/garcep.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=2">
 </head>
 <body class="panel">
 <aside class="samping">
@@ -39,6 +39,6 @@
 
     @yield('content')
 </main>
-<script src="{{ asset('js/garcep.js') }}"></script>
+<script src="{{ asset('js/garcep.js') }}?v=2"></script>
 </body>
 </html>

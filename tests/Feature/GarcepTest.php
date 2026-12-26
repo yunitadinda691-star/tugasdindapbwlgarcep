@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Driver;
+use App\Models\Layanan;
 use App\Models\Lokasi;
 use App\Models\Pesanan;
 use App\Models\User;
@@ -75,6 +76,17 @@ class GarcepTest extends TestCase
         $this->get('/admin/pesanan')->assertSee('Belum ada pesanan');
         $this->get('/admin/pesanan/create')->assertSee('Tambah driver dulu');
         $this->get('/admin/laporan')->assertStatus(200);
+    }
+
+    public function test_layanan_yang_kosong_terisi_lagi_oleh_seeder(): void
+    {
+        Layanan::query()->delete();
+        $this->get('/')->assertStatus(200);
+
+        $this->seed();
+
+        $this->assertDatabaseCount('layanans', 4);
+        $this->assertDatabaseCount('users', 1);
     }
 
     public function test_halaman_admin_wajib_login(): void

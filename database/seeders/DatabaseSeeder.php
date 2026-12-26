@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Layanan;
+use App\Models\Lokasi;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -13,20 +15,21 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Kalau sudah pernah diisi, jangan diisi dua kali
-        if (User::count() > 0) {
-            return;
+        // Tiap tabel hanya diisi kalau masih kosong, jadi aman dijalankan berkali-kali
+        if (User::count() === 0) {
+            User::create([
+                'name' => 'Admin GarCep',
+                'email' => config('garcep.admin_email'),
+                'password' => 'admincepgar12300',
+            ]);
         }
 
-        User::create([
-            'name' => 'Admin GarCep',
-            'email' => config('garcep.admin_email'),
-            'password' => 'admincepgar12300',
-        ]);
+        if (Lokasi::count() === 0) {
+            $this->call(LokasiSeeder::class);
+        }
 
-        $this->call([
-            LokasiSeeder::class,
-            LayananSeeder::class,
-        ]);
+        if (Layanan::count() === 0) {
+            $this->call(LayananSeeder::class);
+        }
     }
 }

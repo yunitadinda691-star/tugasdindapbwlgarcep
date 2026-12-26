@@ -83,48 +83,102 @@ if (formPesanan) {
     perbarui();
 }
 
-// 2. Beranda: rakit teks pesanan, tampilkan pratinjaunya, lalu buka WhatsApp admin.
-const bukaWa = (nomor, teks) => window.open('https://wa.me/' + nomor + '?text=' + encodeURIComponent(teks), '_blank', 'noopener');
+// 2. Beranda: rakit teks pesanan, tampilkan pratinjaunya, lalu pindah ke WhatsApp admin.
+function bukaWa(nomor, teks) {
+    window.location.href = 'https://wa.me/' + nomor + '?text=' + encodeURIComponent(teks);
+}
 
-const rakit = document.querySelector('[data-rakit]');
-if (rakit) {
-    const isian = rakit.elements;
-    const pilihan = () => rakit.querySelector('[name=layanan]:checked');
-    const bukanSewa = rakit.querySelector('[data-bukan-sewa]');
+const formRakit = document.querySelector('[data-rakit]');
 
-    const teks = () => {
-        const sewa = pilihan().value === 'sewa';
-        return ['Halo admin GarCep, saya mau pesan ' + pilihan().dataset.nama.toLowerCase() + '.',
-            (sewa ? 'Antar motor ke: ' : 'Dari: ') + (isian.dari.value.trim() || '...'),
-            sewa ? '' : 'Ke: ' + (isian.ke.value.trim() || '...'),
-            isian.catatan.value.trim() && 'Catatan: ' + isian.catatan.value.trim(),
-        ].filter(Boolean).join('\n');
+if (formRakit) {
+    const dari = document.querySelector('#dari');
+    const ke = document.querySelector('#ke');
+    const catatan = document.querySelector('#pesan-catatan');
+    const labelDari = {
+        orang: 'Jemput di mana?',
+        barang: 'Ambil di mana?',
+        makanan: 'Beli di mana?',
+        sewa: 'Motor diantar ke mana?',
     };
-    const segarkan = () => {
-        const jenis = pilihan().value;
-        bukanSewa.hidden = isian.ke.disabled = jenis === 'sewa';
-        rakit.querySelector('[data-label-dari]').textContent = { orang: 'Jemput di mana?', barang: 'Ambil di mana?', makanan: 'Beli di mana?', sewa: 'Motor diantar ke mana?' }[jenis];
-        rakit.querySelector('[data-label-catatan]').textContent = { makanan: 'Mau beli apa aja?', barang: 'Barangnya apa?', sewa: 'Mulai jam berapa, berapa jam?' }[jenis] || 'Catatan (boleh kosong)';
-        document.querySelector('[data-pratinjau]').textContent = teks();
+    const labelCatatan = {
+        orang: 'Catatan (boleh kosong)',
+        barang: 'Barangnya apa?',
+        makanan: 'Mau beli apa aja?',
+        sewa: 'Mulai jam berapa, berapa jam?',
     };
 
-    rakit.addEventListener('input', segarkan);
-    rakit.addEventListener('submit', (e) => { e.preventDefault(); bukaWa(rakit.dataset.rakit, teks()); });
-    // Klik salah satu situasi: layanannya langsung terpilih di form.
-    document.querySelectorAll('[data-pilih]').forEach((a) => a.addEventListener('click', () => {
-        rakit.querySelector('[value="' + a.dataset.pilih + '"]').checked = true;
-        segarkan();
-    }));
+    function layananDipilih() {
+        const pilihan = formRakit.querySelector('[name="layanan"]:checked');
+
+        // Kalau daftar layanan kosong, anggap antar jemput supaya tombol tetap jalan
+        if (!pilihan) {
+            return { kode: 'orang', nama: 'antar jemput' };
+        }
+
+        return { kode: pilihan.value, nama: pilihan.dataset.nama.toLowerCase() };
+    }
+
+    function susunPesan() {
+        const layanan = layananDipilih();
+        const baris = ['Halo admin GarCep, saya mau pesan ' + layanan.nama + '.'];
+
+        if (layanan.kode === 'sewa') {
+            baris.push('Antar motor ke: ' + (dari.value.trim() || '...'));
+        } else {
+            baris.push('Dari: ' + (dari.value.trim() || '...'));
+            baris.push('Ke: ' + (ke.value.trim() || '...'));
+        }
+
+        if (catatan.value.trim() !== '') {
+            baris.push('Catatan: ' + catatan.value.trim());
+        }
+
+        return baris.join('\n');
+    }
+
+    function segarkan() {
+        const kode = layananDipilih().kode;
+
+        document.querySelector('[data-bukan-sewa]').hidden = kode === 'sewa';
+        document.querySelector('[data-label-dari]').textContent = labelDari[kode];
+        document.querySelector('[data-label-catatan]').textContent = labelCatatan[kode];
+        document.querySelector('[data-pratinjau]').textContent = susunPesan();
+    }
+
+    formRakit.addEventListener('input', segarkan);
+    formRakit.addEventListener('submit', (event) => {
+        event.preventDefault();
+        bukaWa(formRakit.dataset.rakit, susunPesan());
+    });
+
+    // Klik salah satu situasi: layanannya langsung terpilih di form
+    document.querySelectorAll('[data-pilih]').forEach((tautan) => {
+        tautan.addEventListener('click', () => {
+            const pilihan = formRakit.querySelector('[value="' + tautan.dataset.pilih + '"]');
+
+            if (pilihan) {
+                pilihan.checked = true;
+                segarkan();
+            }
+        });
+    });
+
     segarkan();
 }
 
-// 3. Lapor Bos: susun laporan, lalu buka WhatsApp admin.
-const lapor = document.querySelector('[data-lapor]');
-lapor?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const { soal, cerita } = lapor.elements;
-    bukaWa(lapor.dataset.lapor, ['Lapor Bos!', 'Soal: ' + soal.value, 'Cerita: ' + cerita.value.trim()].join('\n'));
-});
+// 3. Lapor Bos: susun laporan, lalu pindah ke WhatsApp admin.
+const formLapor = document.querySelector('[data-lapor]');
+
+if (formLapor) {
+    formLapor.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const soal = document.querySelector('#soal').value;
+        const cerita = document.querySelector('#cerita').value.trim() || '...';
+
+        bukaWa(formLapor.dataset.lapor, 'Lapor Bos!\nSoal: ' + soal + '\nCerita: ' + cerita);
+    });
+}
 
 // 4. Halaman login: tampilkan atau sembunyikan kata sandi.
 document.querySelector('[data-lihat-sandi]')?.addEventListener('click', (e) => {

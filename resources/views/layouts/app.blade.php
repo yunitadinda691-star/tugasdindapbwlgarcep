@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') - GarCep</title>
     <link rel="icon" type="image/png" href="{{ asset('img/ikon.png') }}">
-    <link rel="stylesheet" href="{{ asset('css/garcep.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/garcep.css') }}?v=2">
 </head>
 <body>
 <header class="atas lengket">
@@ -24,6 +24,6 @@
     @yield('content')
 </main>
 <a class="tombol wa melayang" target="_blank" rel="noopener" href="https://wa.me/{{ $nomorAdmin }}?text={{ urlencode('Halo admin GarCep, saya mau tanya.') }}">@include('partials.ikon', ['nama' => 'chat']) Chat admin</a>
-<script src="{{ asset('js/garcep.js') }}"></script>
+<script src="{{ asset('js/garcep.js') }}?v=2"></script>
 </body>
 </html>

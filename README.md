@@ -3,6 +3,7 @@
 Aplikasi web untuk usaha ojek dan jasa titip kampus **GarCep** di sekitar UINSU Tuntungan.
 Pelanggan merakit pesanan di halaman depan lalu mengirimnya lewat WhatsApp. Admin mencatat pesanan, menentukan driver dan ongkos, lalu membuat laporan.
 
+
 | | |
 |---|---|
 | Tugas | Tugas Akhir Mandiri |
@@ -14,6 +15,19 @@ Pelanggan merakit pesanan di halaman depan lalu mengirimnya lewat WhatsApp. Admi
 | Program studi | Sistem Informasi, Fakultas Sains dan Teknologi |
 | Universitas | Universitas Islam Negeri Sumatera Utara |
 
+**Web:** https://garcep-uinsu.vercel.app
+
+## Kenapa GarCep?
+
+GarCep adalah usaha ojek kampus milik rekan saya. Usahanya sudah berjalan, tapi belum punya website, dan pesanannya masih dicatat secara manual. Dari situ saya memilih GarCep sebagai tema tugas akhir: usaha yang benar-benar ada, dengan kebutuhan yang nyata.
+
+## Apa yang dibantu web ini?
+
+Pelanggan cukup memilih layanan, lalu pesanannya tersusun otomatis dan diteruskan ke WhatsApp admin. Di sisi lain, admin punya satu tempat untuk mencatat pesanan, mengatur driver, menentukan ongkos, dan melihat laporan.
+
+## Bagian paling menantang
+
+Panel admin. Di sinilah semua data bertemu: pesanan, driver, lokasi, tarif, dan laporan harus saling terhubung.
 ## Tampilan
 
 ![Beranda](docs/beranda.jpg)
@@ -34,7 +48,7 @@ Laravel 13, PHP 8.3 ke atas, Blade, Eloquent ORM, SQLite, CSS dan JavaScript tan
 
 Kalau muncul pertanyaan untuk membuat file database SQLite, pilih **Yes**. Setelah itu buka http://127.0.0.1:8000.
 
-Login admin ada di bagian atas beranda atau di alamat `/login`. Kata sandi demo: `admincepgar12300`.
+Login admin ada di bagian atas beranda atau di alamat `/login`. Kata sandi awal setelah dipasang di komputer sendiri: `admincepgar12300`. Kata sandi web online berbeda.
 Data driver dan pesanan awalnya kosong. Tambahkan driver dulu di menu Driver, lalu catat pesanan.
 
 ## Fitur
